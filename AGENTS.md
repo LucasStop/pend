@@ -4,7 +4,7 @@ Contexto do projeto para a CLI de IA. Regras globais em `~/.claude/CLAUDE.md` va
 
 ## O que é
 CLI em Node/TypeScript que gerencia pendências por repositório em `PENDENCIAS.md` e alimenta o DevDeck.
-Perfil: back · Stack: <PREENCHER: stack> (ver `.projeto.yml`)
+Perfil: back · Stack: Node.js 20+ e TypeScript (ver `.projeto.yml`)
 
 ## Documentação (ler antes de mexer)
 - [docs/PRD.md](docs/PRD.md): problema, histórias e critérios de aceite
@@ -23,15 +23,14 @@ Perfil: back · Stack: <PREENCHER: stack> (ver `.projeto.yml`)
 - Sem UI própria: não há `design/`. O `DESIGN.md` cobre convenções de API, mensagens e documentação.
 
 ## Comandos
-- Instalar: `<PREENCHER: instalar dependências>`
-- Dev: `<PREENCHER: subir em dev>` (painel na porta 3000, site na 3001)
-- Build: `<PREENCHER: build>`
-- Testes: `<PREENCHER: testes>` · E2E: `N/A (sem UI; smoke pós-deploy)`
-- Lint/typecheck: `<PREENCHER: lint e typecheck>`
+- Instalar: `yarn install`
+- Build: `yarn build`
+- Testes: `yarn test`
+- Lint/typecheck: `yarn lint && yarn typecheck`
 
 ## Convenções
-- Stack não padronizada: preencher aqui estrutura de pastas e padrões. Para Laravel, Next.js ou Swift usar `--stack` no `novo-projeto.sh`.
-- <PREENCHER: convenções específicas deste projeto>
+- `src/pend.ts` só funções puras sobre o texto; arquivo, git e saída ficam em `src/cli.ts`.
+- Sem dependência de execução.
 
 ## Notas do projeto
 - Brief do projeto: [docs/brief.md](docs/brief.md).
