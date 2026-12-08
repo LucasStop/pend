@@ -1,0 +1,29 @@
+{
+  "name": "@lucasstop/pend",
+  "version": "0.1.0",
+  "description": "Pendências por repositório em PENDENCIAS.md",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pend": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check src package.json tsconfig.json",
+    "test": "tsc && node --test dist/pend.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "prettier": "^3",
+    "typescript": "^5"
+  }
+}

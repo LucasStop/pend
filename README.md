@@ -13,22 +13,26 @@ CLI em Node/TypeScript para gerenciar pendências por repositório no arquivo `P
 | [docs/API.md](docs/API.md) | Contrato da API, convenções, erros e versionamento |
 | [docs/DATA.md](docs/DATA.md) | Modelo de dados, migrações, retenção e backup |
 
-Perfil: back · Stack: <PREENCHER: stack>
+## Instalação
+Requer Node.js 20+, git e yarn.
 
-## Requisitos
-- <PREENCHER: versões de runtime, ferramentas>
-
-## Começando
 ```bash
-<PREENCHER: instalar dependências>
-cp .env.example .env   # preencher valores; nunca commitar .env
-<PREENCHER: subir em dev>
+yarn global add https://github.com/LucasStop/pend
 ```
 
-## Testes
+## Uso
+Dentro de um repositório git:
+
 ```bash
-<PREENCHER: testes>
-<PREENCHER: lint e typecheck>
+pend add "revisar o PR"   # cria PENDENCIAS.md se não existir
+pend list                 # abertos, numerados
+pend done 1               # marca o item 1 como feito
+```
+
+## Desenvolvimento
+```bash
+yarn install
+yarn typecheck && yarn lint && yarn test
 ```
 Detalhes em [docs/TESTING.md](docs/TESTING.md).
 
