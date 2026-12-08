@@ -28,7 +28,8 @@ function read(path: string): string {
 }
 
 function run([command, ...args]: string[]): void {
-  if (command === "--help" || command === "-h") {
+  const help = (arg?: string) => arg === "--help" || arg === "-h";
+  if (help(command) || help(args[0])) {
     console.log(USAGE);
   } else if (command === "add") {
     const path = file();
@@ -37,7 +38,7 @@ function run([command, ...args]: string[]): void {
     const items = list(read(file()));
     if (items.length === 0) console.log("Nada pendente.");
     items.forEach((item, i) => console.log(`${i + 1}. ${item}`));
-  } else if (command === "done" && args.length === 1) {
+  } else if (command === "done" && /^[1-9]\d*$/.test(args.join(" "))) {
     const path = file();
     writeFileSync(path, done(read(path), Number(args[0])));
   } else {
